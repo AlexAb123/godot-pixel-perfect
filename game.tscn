@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cfndeqtgxoxcj"]
+
+[ext_resource type="Texture2D" uid="uid://5h2siocfio4s" path="res://sprite.png" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://d0ximkegmjrl5" path="res://player.gd" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://dkbthmeathoag" path="res://interpolator.gd" id="3_fc0e3"]
+[ext_resource type="Script" uid="uid://di74c53nwxiyj" path="res://camera.gd" id="3_feb5d"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mwb40"]
+
+[node name="Game" type="Node2D" unique_id=1706384349]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1090193213]
+script = ExtResource("1_e2o6t")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1832270461]
+texture = ExtResource("1_80nbo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=191733868]
+shape = SubResource("CircleShape2D_mwb40")
+
+[node name="Interpolator" type="Node2D" parent="CharacterBody2D" unique_id=1465742658]
+script = ExtResource("3_fc0e3")
+
+[node name="Camera" type="Node2D" parent="." unique_id=1598685670 node_paths=PackedStringArray("target")]
+script = ExtResource("3_feb5d")
+target = NodePath("../CharacterBody2D/Interpolator")
+metadata/_custom_type_script = "uid://di74c53nwxiyj"
