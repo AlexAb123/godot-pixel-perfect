@@ -1,11 +1,6 @@
 [gd_scene format=3 uid="uid://qtfkl2xn3ete"]
 
-[ext_resource type="Shader" uid="uid://bvw468m364kuc" path="res://subpixel_shift.gdshader" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://cfndeqtgxoxcj" path="res://game.tscn" id="1_ig7tw"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2yge"]
-shader = ExtResource("1_0xm2m")
-shader_parameter/subpixel_offset = Vector2(0, 0)
 
 [node name="Main" type="Control" unique_id=721815085]
 layout_mode = 3
@@ -21,7 +16,6 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="Game" unique_id=2000105831]
-material = SubResource("ShaderMaterial_h2yge")
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
