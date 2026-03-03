@@ -27,6 +27,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="SubViewport" type="SubViewport" parent="Game/SubViewportContainer" unique_id=1058163489]
+physics_interpolation_mode = 2
 handle_input_locally = false
 canvas_item_default_texture_filter = 0
 size = Vector2i(82, 47)
