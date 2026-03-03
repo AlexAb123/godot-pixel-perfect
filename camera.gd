@@ -29,7 +29,7 @@ func _ready() -> void:
 	viewport_container = viewport.get_parent()
 	_update_process_priority()
 
-func _physics_process(delta: float) -> void:
+func _process(delta: float) -> void:
 	actual_camera_position = lerp(actual_camera_position, target.global_position, 1 - exp(-speed * delta))
 	camera_position = actual_camera_position.round()
 	(viewport_container.material as ShaderMaterial).set_shader_parameter("subpixel_offset", camera_position - actual_camera_position)
