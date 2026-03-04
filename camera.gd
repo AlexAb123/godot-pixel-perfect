@@ -10,7 +10,7 @@ class_name Camera extends Node2D
 @export var rigid_follow: bool = false
 
 var viewport: SubViewport
-var viewport_container: SubViewportContainer
+var texture_rect: TextureRect
 var window_scale: int
 var actual_camera_position: Vector2
 
@@ -26,10 +26,10 @@ func _update_process_priority() -> void:
 
 func _ready() -> void:
 	viewport = get_viewport()
-	viewport_container = viewport.get_parent()
+	texture_rect = viewport.get_parent().get_node("TextureRect")
 	_update_process_priority()
 
 func _process(delta: float) -> void:
 	actual_camera_position = lerp(actual_camera_position, target.global_position, 1 - exp(-speed * delta))
 	camera_position = actual_camera_position.round()
-	(viewport_container.material as ShaderMaterial).set_shader_parameter("subpixel_offset", camera_position - actual_camera_position)
+	(texture_rect.material as ShaderMaterial).set_shader_parameter("subpixel_offset", camera_position - actual_camera_position)
